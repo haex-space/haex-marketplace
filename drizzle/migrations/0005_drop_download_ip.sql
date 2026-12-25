@@ -1,0 +1,1 @@
+ALTER TABLE "extension_downloads" DROP COLUMN "ip_hash";

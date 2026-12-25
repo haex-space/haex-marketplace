@@ -251,7 +251,6 @@ export const extensionDownloads = pgTable(
     userId: uuid("user_id").references(() => authUsers.id, {
       onDelete: "set null",
     }), // Nullable for anonymous downloads
-    ipHash: text("ip_hash"), // Hashed IP for rate limiting (privacy-preserving)
     userAgent: text("user_agent"),
     platform: text("platform"), // "windows", "macos", "linux", "android", "ios"
     appVersion: text("app_version"), // haex-vault version
