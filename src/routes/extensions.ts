@@ -292,12 +292,6 @@ async function recordDownloadAsync(
     const platform = c.req.header("X-Platform");
     const appVersion = c.req.header("X-App-Version");
 
-    // Simple IP hash for rate limiting
-    const ip = c.req.header("X-Forwarded-For") || c.req.header("X-Real-IP");
-    const ipHash = ip
-      ? Buffer.from(ip).toString("base64").slice(0, 16)
-      : null;
-
     // Import here to avoid circular dependencies
     const { extensionDownloads } = await import("../db/schema.ts");
 
@@ -305,7 +299,6 @@ async function recordDownloadAsync(
       extensionId,
       versionId,
       userId: user?.id || null,
-      ipHash,
       userAgent,
       platform,
       appVersion,
